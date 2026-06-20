@@ -1,0 +1,57 @@
+[gd_scene load_steps=6 format=3 uid="uid://world_scene"]
+
+[ext_resource type="Script" path="res://scripts/world/World.gd" id="1_world"]
+[ext_resource type="PackedScene" uid="uid://player_scene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://npc_scene" path="res://scenes/world/NPC.tscn" id="3_npc"]
+[ext_resource type="PackedScene" uid="uid://world_hud_scene" path="res://scenes/ui/WorldHUD.tscn" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/world/MapBounds.gd" id="5_bounds"]
+
+[node name="World" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_world")
+
+[node name="Background" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+z_index = -10
+
+[node name="MapBounds" type="StaticBody2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_bounds")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+unique_name_in_owner = true
+z_index = -2
+
+[node name="TileMapLayer_Objects" type="TileMapLayer" parent="."]
+unique_name_in_owner = true
+y_sort_enabled = true
+z_index = -1
+
+[node name="YSortEntities" type="Node2D" parent="."]
+unique_name_in_owner = true
+y_sort_enabled = true
+
+[node name="Player" parent="YSortEntities" instance=ExtResource("2_player")]
+unique_name_in_owner = true
+position = Vector2(0, 90)
+
+[node name="NPCs" type="Node2D" parent="YSortEntities"]
+y_sort_enabled = true
+
+[node name="Guard" parent="YSortEntities/NPCs" instance=ExtResource("3_npc")]
+position = Vector2(120, 20)
+npc_name = "保安"
+dialogue_action_id = "talk_guard"
+
+[node name="Victim" parent="YSortEntities/NPCs" instance=ExtResource("3_npc")]
+position = Vector2(-120, 50)
+npc_name = "受害者"
+dialogue_action_id = "talk_victim"
+
+[node name="Interactables" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="CanvasLayer_UI" parent="." instance=ExtResource("4_hud")]
+unique_name_in_owner = true

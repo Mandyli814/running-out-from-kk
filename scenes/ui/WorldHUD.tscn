@@ -1,0 +1,296 @@
+[gd_scene load_steps=3 format=3 uid="uid://world_hud_scene"]
+
+[ext_resource type="Script" path="res://scripts/ui/WorldHUD.gd" id="1_hud"]
+[ext_resource type="PackedScene" uid="uid://joystick_scene" path="res://scenes/ui/Joystick.tscn" id="2_joy"]
+
+[node name="WorldHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 108.0
+grow_horizontal = 2
+
+[node name="TopHBox" type="HBoxContainer" parent="Root/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="StatsVBox" type="VBoxContainer" parent="Root/TopBar/TopHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HPRow" type="HBoxContainer" parent="Root/TopBar/TopHBox/StatsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/TopBar/TopHBox/StatsVBox/HPRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "HP"
+
+[node name="HPBar" type="ProgressBar" parent="Root/TopBar/TopHBox/StatsVBox/HPRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="HungerRow" type="HBoxContainer" parent="Root/TopBar/TopHBox/StatsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/TopBar/TopHBox/StatsVBox/HungerRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "飢餓"
+
+[node name="HungerBar" type="ProgressBar" parent="Root/TopBar/TopHBox/StatsVBox/HungerRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 80.0
+show_percentage = false
+
+[node name="SanityRow" type="HBoxContainer" parent="Root/TopBar/TopHBox/StatsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/TopBar/TopHBox/StatsVBox/SanityRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "理智"
+
+[node name="SanityBar" type="ProgressBar" parent="Root/TopBar/TopHBox/StatsVBox/SanityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 70.0
+show_percentage = false
+
+[node name="InfoVBox" type="VBoxContainer" parent="Root/TopBar/TopHBox"]
+layout_mode = 2
+
+[node name="LocationLabel" type="Label" parent="Root/TopBar/TopHBox/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[宿舍區]"
+
+[node name="MoneyLabel" type="Label" parent="Root/TopBar/TopHBox/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "金錢：$0"
+
+[node name="BossFavorLabel" type="Label" parent="Root/TopBar/TopHBox/InfoVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "老闆好感：10"
+
+[node name="LogPanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -200.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="LogVBox" type="VBoxContainer" parent="Root/LogPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/LogPanel/LogVBox"]
+layout_mode = 2
+text = "日誌 / 對話"
+
+[node name="LogScroll" type="ScrollContainer" parent="Root/LogPanel/LogVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 140)
+horizontal_scroll_mode = 0
+
+[node name="LogLabel" type="RichTextLabel" parent="Root/LogPanel/LogVBox/LogScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+fit_content = true
+scroll_active = false
+
+[node name="JoystickAnchor" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -176.0
+offset_right = 176.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="Joystick" parent="Root/JoystickAnchor" instance=ExtResource("2_joy")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InteractButton" type="Button" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -72.0
+offset_top = -96.0
+offset_right = 72.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "互動"
+
+[node name="InteractIcon" type="Label" parent="Root/InteractButton"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -16.0
+offset_top = -36.0
+offset_right = 16.0
+offset_bottom = -8.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+text = "！"
+horizontal_alignment = 1
+
+[node name="IntroPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="IntroVBox" type="VBoxContainer" parent="Root/IntroPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="Root/IntroPanel/IntroVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "選擇你來到這裡的原因"
+horizontal_alignment = 1
+
+[node name="BtnHighSalary" type="Button" parent="Root/IntroPanel/IntroVBox"]
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "高薪海外工作"
+
+[node name="BtnCheapTour" type="Button" parent="Root/IntroPanel/IntroVBox"]
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "平價旅行團"
+
+[node name="BtnKidnap" type="Button" parent="Root/IntroPanel/IntroVBox"]
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "街頭被拐"
+
+[node name="QuizPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -160.0
+offset_right = 280.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="QuizVBox" type="VBoxContainer" parent="Root/QuizPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="QuizQuestion" type="Label" parent="Root/QuizPanel/QuizVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+text = "題目"
+
+[node name="QuizChoices" type="VBoxContainer" parent="Root/QuizPanel/QuizVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EndPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndVBox" type="VBoxContainer" parent="Root/EndPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="EndMessage" type="Label" parent="Root/EndPanel/EndVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "遊戲結束"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnRestart" type="Button" parent="Root/EndPanel/EndVBox"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "重新開始"
+
+[connection signal="pressed" from="Root/IntroPanel/IntroVBox/BtnHighSalary" to="." method="_on_intro_high_salary"]
+[connection signal="pressed" from="Root/IntroPanel/IntroVBox/BtnCheapTour" to="." method="_on_intro_cheap_tour"]
+[connection signal="pressed" from="Root/IntroPanel/IntroVBox/BtnKidnap" to="." method="_on_intro_kidnap"]
+[connection signal="pressed" from="Root/EndPanel/EndVBox/BtnRestart" to="." method="_on_restart_pressed"]

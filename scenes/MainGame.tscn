@@ -1,0 +1,170 @@
+[gd_scene load_steps=2 format=3 uid="uid://main_game_scene"]
+
+[ext_resource type="Script" path="res://scripts/MainGame.gd" id="1_main"]
+
+[node name="MainGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.12, 0.14, 1)
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="TopStatusBar" type="PanelContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="StatusHBox" type="HBoxContainer" parent="MainLayout/TopStatusBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StatsVBox" type="VBoxContainer" parent="MainLayout/TopStatusBar/StatusHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="HPRow" type="HBoxContainer" parent="MainLayout/TopStatusBar/StatusHBox/StatsVBox"]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="MainLayout/TopStatusBar/StatusHBox/StatsVBox/HPRow"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "生命 HP"
+
+[node name="HPBar" type="ProgressBar" parent="MainLayout/TopStatusBar/StatusHBox/StatsVBox/HPRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="HungerRow" type="HBoxContainer" parent="MainLayout/TopStatusBar/StatusHBox/StatsVBox"]
+layout_mode = 2
+
+[node name="HungerLabel" type="Label" parent="MainLayout/TopStatusBar/StatusHBox/StatsVBox/HungerRow"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "飢餓"
+
+[node name="HungerBar" type="ProgressBar" parent="MainLayout/TopStatusBar/StatusHBox/StatsVBox/HungerRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 80.0
+show_percentage = false
+
+[node name="SanityRow" type="HBoxContainer" parent="MainLayout/TopStatusBar/StatusHBox/StatsVBox"]
+layout_mode = 2
+
+[node name="SanityLabel" type="Label" parent="MainLayout/TopStatusBar/StatusHBox/StatsVBox/SanityRow"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "理智"
+
+[node name="SanityBar" type="ProgressBar" parent="MainLayout/TopStatusBar/StatusHBox/StatsVBox/SanityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 70.0
+show_percentage = false
+
+[node name="InfoVBox" type="VBoxContainer" parent="MainLayout/TopStatusBar/StatusHBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 6
+
+[node name="MoneyLabel" type="Label" parent="MainLayout/TopStatusBar/StatusHBox/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "金錢：$0"
+
+[node name="BossFavorLabel" type="Label" parent="MainLayout/TopStatusBar/StatusHBox/InfoVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "老闆好感：10"
+
+[node name="CenterPanel" type="PanelContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="SceneDescription" type="RichTextLabel" parent="MainLayout/CenterPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "載入中……"
+fit_content = false
+scroll_active = true
+
+[node name="MiddleHBox" type="HBoxContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+theme_override_constants/separation = 12
+
+[node name="ActionScroll" type="ScrollContainer" parent="MainLayout/MiddleHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.2
+horizontal_scroll_mode = 0
+
+[node name="ActionContainer" type="VBoxContainer" parent="MainLayout/MiddleHBox/ActionScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="LogPanel" type="PanelContainer" parent="MainLayout/MiddleHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="LogVBox" type="VBoxContainer" parent="MainLayout/MiddleHBox/LogPanel"]
+layout_mode = 2
+
+[node name="LogTitle" type="Label" parent="MainLayout/MiddleHBox/LogPanel/LogVBox"]
+layout_mode = 2
+text = "日誌 / 對話"
+
+[node name="LogScroll" type="ScrollContainer" parent="MainLayout/MiddleHBox/LogPanel/LogVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 120)
+horizontal_scroll_mode = 0
+
+[node name="LogLabel" type="RichTextLabel" parent="MainLayout/MiddleHBox/LogPanel/LogVBox/LogScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
